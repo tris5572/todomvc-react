@@ -2,3 +2,8 @@
   background: oklch(98% 0.002 190);
   color: oklch(30% 0.002 190);
 }
+
+ul {
+  list-style: none;
+  padding: 0;
+}
