@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Todo } from "./types";
+import { Item } from "./Item";
 
 function App() {
   const [todos, setTodos] = useState<Todo[]>([
@@ -28,20 +29,7 @@ function App() {
         />
         <ul>
           {todos.map((todo) => (
-            <li key={todo.id}>
-              <input
-                type="checkbox"
-                checked={todo.completed}
-                onChange={() =>
-                  setTodos((prevTodos) =>
-                    prevTodos.map((t) =>
-                      t.id === todo.id ? { ...t, completed: !t.completed } : t,
-                    ),
-                  )
-                }
-              />
-              {todo.title}
-            </li>
+            <Item key={todo.id} todo={todo} setTodos={setTodos} />
           ))}
         </ul>
       </div>
