@@ -8,6 +8,14 @@ function App() {
     { id: 2, title: "サンプルTODO", completed: false },
   ]);
 
+  const remainingMessage = (() => {
+    const count = todos.filter((todo) => !todo.completed).length;
+    if (count === 0) {
+      return "すべて完了";
+    }
+    return `残り${count}件`;
+  })();
+
   return (
     <>
       <div>
@@ -33,6 +41,7 @@ function App() {
           ))}
         </ul>
       </div>
+      <div>{remainingMessage}</div>
     </>
   );
 }
