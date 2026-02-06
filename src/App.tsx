@@ -7,6 +7,20 @@ function App() {
     { id: 1, title: "Example todo", completed: true },
     { id: 2, title: "サンプルTODO", completed: false },
   ]);
+  const [filter, setFilter] = useState<"all" | "active" | "completed">("all");
+
+  const filteredTodos = todos.filter((todo) => {
+    if (filter === "all") {
+      return true;
+    }
+    if (filter === "active") {
+      return !todo.completed;
+    }
+    if (filter === "completed") {
+      return todo.completed;
+    }
+    return true;
+  });
 
   const remainingMessage = (() => {
     const count = todos.filter((todo) => !todo.completed).length;
@@ -36,12 +50,17 @@ function App() {
           }}
         />
         <ul>
-          {todos.map((todo) => (
+          {filteredTodos.map((todo) => (
             <Item key={todo.id} todo={todo} setTodos={setTodos} />
           ))}
         </ul>
       </div>
-      <div>{remainingMessage}</div>
+      <div>
+        {remainingMessage}
+        <button onClick={() => setFilter("all")}>すべて</button>
+        <button onClick={() => setFilter("active")}>未完了</button>
+        <button onClick={() => setFilter("completed")}>完了</button>
+      </div>
     </>
   );
 }
