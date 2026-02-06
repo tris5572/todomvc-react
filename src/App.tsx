@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type { Todo } from "./types";
 import { Item } from "./Item";
 
@@ -21,6 +21,10 @@ function App() {
     }
     return true;
   });
+
+  const clearCompleted = useCallback(() => {
+    setTodos((prevTodos) => prevTodos.filter((todo) => !todo.completed));
+  }, []);
 
   const remainingMessage = (() => {
     const count = todos.filter((todo) => !todo.completed).length;
@@ -60,6 +64,7 @@ function App() {
         <button onClick={() => setFilter("all")}>すべて</button>
         <button onClick={() => setFilter("active")}>未完了</button>
         <button onClick={() => setFilter("completed")}>完了</button>
+        <button onClick={clearCompleted}>完了分をクリア</button>
       </div>
     </>
   );
