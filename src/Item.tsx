@@ -44,6 +44,12 @@ export function Item(props: Props) {
     [handleChange],
   );
 
+  const handleDelete = useCallback(() => {
+    props.setTodos((prevTodos) =>
+      prevTodos.filter((todo) => todo.id !== props.todo.id),
+    );
+  }, [props]);
+
   return (
     <div>
       {isEditing ? (
@@ -73,6 +79,7 @@ export function Item(props: Props) {
           <label onDoubleClick={() => setIsEditing(true)}>
             {props.todo.title}
           </label>
+          <button onClick={handleDelete}>✗</button>
         </>
       )}
     </div>
